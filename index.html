@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PC Planet — Premium Electronics & Gadgets</title>
+  <!-- Google Fonts + Font Awesome Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background-color: #ffffff; color: #1d1d1f; line-height: 1.4; scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    header { background: rgba(255,255,255,0.92); backdrop-filter: blur(16px); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(0,0,0,0.05); }
+    .navbar { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; flex-wrap: wrap; min-height: 70px; }
+    .logo { display: flex; align-items: center; gap: 8px; }
+    .logo-img { height: 55px; width: auto; max-width: 200px; display: block; object-fit: contain; }
+    .nav-links { display: flex; gap: 28px; list-style: none; font-weight: 500; font-size: 0.9rem; }
+    .nav-links a { text-decoration: none; color: #1d1d1f; transition: color 0.2s; padding: 8px 0; display: inline-block; cursor: pointer; }
+    .nav-links a:hover, .nav-links a.active { color: #0071e3; }
+    .header-actions { display: flex; align-items: center; gap: 18px; }
+    .cart-icon, .user-icon { font-size: 1.2rem; cursor: pointer; background: none; border: none; font-weight: 500; color: #1d1d1f; display: flex; align-items: center; gap: 6px; transition: opacity 0.2s; }
+    .cart-icon:hover, .user-icon:hover { opacity: 0.7; }
+    .hero { padding: 70px 0 60px; background: #fbfbfd; }
+    .hero-grid { display: flex; align-items: center; gap: 50px; flex-wrap: wrap; justify-content: space-between; }
+    .hero-content { flex: 1.2; }
+    .hero-badge { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.3px; color: #0071e3; text-transform: uppercase; margin-bottom: 16px; }
+    .hero-content h1 { font-size: 3.2rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 18px; }
+    .hero-content p { font-size: 1.1rem; color: #6e6e73; max-width: 520px; margin-bottom: 32px; }
+    .btn-group { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary { background: #0071e3; color: white; border: none; padding: 12px 28px; border-radius: 980px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .btn-primary:hover { background: #0077ed; transform: scale(1.02); }
+    .btn-secondary { background: transparent; border: 1px solid #c6c6c8; padding: 12px 28px; border-radius: 980px; font-weight: 600; cursor: pointer; }
+    .btn-secondary:hover { background: rgba(0,0,0,0.03); border-color: #1d1d1f; }
+    .hero-image img { max-width: 100%; width: 500px; border-radius: 32px; box-shadow: 0 20px 40px rgba(0,0,0,0.03); }
+    .section { padding: 80px 0 70px; }
+    .section-title { font-size: 2rem; font-weight: 700; text-align: center; margin-bottom: 48px; }
+    .categories-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 24px; }
+    .category-card { background: #f5f5f7; border-radius: 28px; padding: 28px 12px; text-align: center; transition: all 0.25s; cursor: pointer; }
+    .category-card i { font-size: 2.2rem; color: #1d1d1f; margin-bottom: 12px; }
+    .category-card h3 { font-weight: 600; font-size: 1.05rem; margin-bottom: 6px; }
+    .category-card p { font-size: 0.8rem; color: #6e6e73; }
+    .category-card:hover { background: #ebebef; transform: translateY(-4px); }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 32px; }
+    .product-card { background: #ffffff; border-radius: 24px; overflow: hidden; transition: all 0.25s; border: 1px solid #e8e8ed; }
+    .product-card:hover { box-shadow: 0 12px 28px rgba(0,0,0,0.04); transform: translateY(-4px); border-color: #d2d2d7; }
+    .product-img { width: 100%; background: #f5f7fa; overflow: hidden; padding: 0; display: block; }
+    .product-img img { width: 100%; height: 220px; object-fit: cover; display: block; transition: transform 0.3s; }
+    .product-card:hover .product-img img { transform: scale(1.03); }
+    .product-info { padding: 20px 20px 24px; }
+    .product-info h4 { font-size: 1.2rem; font-weight: 600; margin-bottom: 6px; }
+    .product-cat { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.6px; color: #0071e3; font-weight: 500; margin-bottom: 12px; }
+    .price { font-weight: 700; font-size: 1.3rem; color: #1d1d1f; margin: 12px 0; }
+    .product-card .btn-add { background: transparent; border: 1px solid #0071e3; color: #0071e3; padding: 8px 16px; border-radius: 980px; font-weight: 600; font-size: 0.85rem; cursor: pointer; width: 100%; transition: 0.2s; }
+    .product-card .btn-add:hover { background: #0071e3; color: white; }
+    .features { background: #f5f5f7; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 40px; text-align: center; }
+    .feature-item i { font-size: 2rem; background: #ffffff; padding: 16px; border-radius: 60px; color: #0071e3; margin-bottom: 18px; }
+    .newsletter-card { background: #f5f5f7; border-radius: 32px; margin: 30px auto 70px; padding: 56px 32px; text-align: center; }
+    .newsletter-card h3 { font-size: 1.8rem; font-weight: 600; margin-bottom: 12px; }
+    .news-form { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .news-form input { padding: 12px 22px; border-radius: 980px; border: 1px solid #d2d2d7; width: 280px; font-size: 0.95rem; background: white; outline: none; }
+    .news-form input:focus { border-color: #0071e3; }
+    footer { background: #1d1d1f; color: #a1a1a6; padding: 52px 0 30px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 48px; margin-bottom: 48px; }
+    .footer-col h4 { color: #ffffff; font-weight: 600; margin-bottom: 20px; }
+    .social-icons i { font-size: 1.3rem; margin-right: 18px; color: #a1a1a6; transition: 0.2s; cursor: pointer; }
+    .social-icons i:hover { color: white; }
+    .copyright { text-align: center; border-top: 1px solid #2d2d2f; padding-top: 28px; font-size: 0.75rem; }
+    @media (max-width: 780px) { .navbar { flex-direction: column; gap: 12px; } .hero-content h1 { font-size: 2.4rem; } .hero-grid { flex-direction: column; text-align: center; } .section-title { font-size: 1.8rem; } }
+    
+    /* Modal Styles */
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; }
+    .modal-content { background: white; border-radius: 32px; max-width: 450px; width: 90%; padding: 32px; max-height: 80vh; overflow-y: auto; }
+    .modal-content h2 { margin-bottom: 24px; font-size: 1.8rem; }
+    .modal-content input { width: 100%; padding: 14px; margin-bottom: 16px; border: 1px solid #d2d2d7; border-radius: 12px; font-size: 1rem; }
+    .modal-content button { width: 100%; padding: 14px; background: #0071e3; color: white; border: none; border-radius: 980px; font-weight: 600; cursor: pointer; margin-top: 8px; }
+    .switch-auth { text-align: center; margin-top: 16px; color: #6e6e73; cursor: pointer; }
+    .switch-auth span { color: #0071e3; font-weight: 600; }
+    .cart-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #e8e8ed; }
+    .cart-total { font-weight: 700; font-size: 1.2rem; margin: 16px 0; text-align: right; }
+    .checkout-btn { background: #25D366; margin-top: 16px; }
+    .checkout-btn:hover { background: #128C7E; }
+    .close-modal { float: right; font-size: 1.5rem; cursor: pointer; background: none; border: none; }
+    .user-greeting { font-size: 0.85rem; color: #0071e3; margin-right: 8px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav class="navbar">
+      <div class="logo"><img class="logo-img" src="pc planet.png" alt="PC Planet logo"></div>
+      <ul class="nav-links">
+        <li><a data-category="Store">Store</a></li>
+        <li><a data-category="Computers">Computers</a></li>
+        <li><a data-category="Phones">Phones</a></li>
+        <li><a data-category="Gadgets">Gadgets</a></li>
+        <li><a data-category="Audio">Audio</a></li>
+        <li><a data-category="Smart Home">Smart Home</a></li>
+      </ul>
+      <div class="header-actions">
+        <button class="user-icon" id="userIconBtn"><i class="fas fa-user-circle"></i> <span id="userNameDisplay">Account</span></button>
+        <button class="cart-icon" id="cartIconBtn"><i class="fas fa-bag-shopping"></i> <span id="cartCountDisplay">0</span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">Beyond Boundaries</div>
+        <h1>PC Planet. <br>Electronics reimagined.</h1>
+        <p>Powerful laptops, next-gen wearables, immersive audio, smart home devices — everything you need to elevate your digital life.</p>
+        <div class="btn-group">
+          <button class="btn-primary" id="heroShopBtn">Shop all devices <i class="fas fa-arrow-right"></i></button>
+          <button class="btn-secondary" id="heroLearnBtn">Explore innovations</button>
+        </div>
+      </div>
+      <div class="hero-image"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&h=500&fit=crop" alt="Tech showcase"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 20px;">
+    <div class="container">
+      <h2 class="section-title">Explore the universe of tech</h2>
+      <div class="categories-grid">
+        <div class="category-card" data-cat="Computers"><i class="fas fa-laptop"></i><h3>Computers</h3><p>Laptops & Desktops</p></div>
+        <div class="category-card" data-cat="Phones"><i class="fas fa-mobile-alt"></i><h3>Phones</h3><p>Smartphones</p></div>
+        <div class="category-card" data-cat="Audio"><i class="fas fa-headphones"></i><h3>Audio</h3><p>Headphones & Speakers</p></div>
+        <div class="category-card" data-cat="Gadgets"><i class="fas fa-clock"></i><h3>Wearables</h3><p>Watches & Gadgets</p></div>
+        <div class="category-card" data-cat="Smart Home"><i class="fas fa-home"></i><h3>Smart Home</h3><p>Hubs & Lights</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><h2 class="section-title" id="activeCategoryTitle">✨ All Electronics</h2></div>
+  <section class="section" style="padding-top: 0;"><div class="container"><div class="products-grid" id="productsGrid"></div></div></section>
+
+  <section class="features section"><div class="container"><h2 class="section-title">Why PC Planet delivers excellence</h2><div class="features-grid">
+    <div class="feature-item"><i class="fas fa-shipping-fast"></i><h4>Free Express Shipping</h4><p>On orders $50+</p></div>
+    <div class="feature-item"><i class="fas fa-shield-alt"></i><h4>2-Year Warranty</h4><p>All electronics covered</p></div>
+    <div class="feature-item"><i class="fas fa-headset"></i><h4>24/7 Tech Support</h4><p>Live experts</p></div>
+    <div class="feature-item"><i class="fas fa-credit-card"></i><h4>Secure Payments</h4><p>Buy with confidence</p></div>
+  </div></div></section>
+
+  <div class="container"><div class="newsletter-card"><h3>Get the latest drops & deals</h3><p>New gadgets, exclusive offers straight to your inbox.</p><div class="news-form"><input type="email" id="newsEmail" placeholder="Your email address"><button class="btn-primary" id="newsSubmitBtn">Subscribe <i class="fas fa-paper-plane"></i></button></div></div></div>
+</main>
+
+<footer><div class="container"><div class="footer-grid"><div class="footer-col"><h4>PC Planet</h4><p>Premium electronics, curated for the future.</p><div class="social-icons"><i class="fab fa-twitter"></i><i class="fab fa-instagram"></i><i class="fab fa-youtube"></i><i class="fab fa-github"></i></div></div><div class="footer-col"><h4>Shop</h4><p>Computers</p><p>Phones</p><p>Audio</p><p>Gadgets</p></div><div class="footer-col"><h4>Support</h4><p>Help Center</p><p>Returns</p><p>Warranty</p></div><div class="footer-col"><h4>Contact</h4><p><i class="fas fa-map-pin"></i> 2025 Innovation Hub, Austin, TX</p><p><i class="fas fa-phone-alt"></i> +1 (888) 901-2234</p><p><i class="fas fa-envelope"></i> hello@pcplanet.com</p></div></div><div class="copyright">© 2025 PC Planet — All rights reserved.</div></div></footer>
+
+<!-- Modals -->
+<div id="authModal" class="modal"><div class="modal-content"><button class="close-modal" onclick="closeAuthModal()">&times;</button><h2 id="authTitle">Login</h2><input type="text" id="authName" placeholder="Full Name" style="display:none"><input type="email" id="authEmail" placeholder="Email"><input type="password" id="authPassword" placeholder="Password"><button id="authSubmitBtn">Login</button><div class="switch-auth" id="switchAuth">Don't have an account? <span>Sign Up</span></div></div></div>
+
+<div id="cartModal" class="modal"><div class="modal-content"><button class="close-modal" onclick="closeCartModal()">&times;</button><h2><i class="fas fa-shopping-bag"></i> Your Cart</h2><div id="cartItemsList"></div><div id="cartTotal" class="cart-total"></div><button id="checkoutWhatsAppBtn" class="btn-primary checkout-btn"><i class="fab fa-whatsapp"></i> Checkout via WhatsApp</button></div></div>
+
+<a href="admin.html" target="_blank" style="position: fixed; bottom: 24px; right: 24px; background: #1d1d1f; color: white; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; z-index: 999; box-shadow: 0 4px 12px rgba(0,0,0,0.15);"><i class="fas fa-user-shield"></i></a>
+
+<script>
+  // ========== LOAD PRODUCTS FROM LOCALSTORAGE (SYNC WITH ADMIN) ==========
+  let productDatabase = JSON.parse(localStorage.getItem('pcplanet_admin_products'));
+  if (!productDatabase) {
+    productDatabase = {
+      'Store': { title: '✨ All Electronics', products: [] },
+      'Computers': { title: '💻 Computers & Laptops', products: [] },
+      'Phones': { title: '📱 Smartphones', products: [] },
+      'Gadgets': { title: '⌚ Gadgets & Wearables', products: [] },
+      'Audio': { title: '🎧 Premium Audio', products: [] },
+      'Smart Home': { title: '🏠 Smart Home', products: [] }
+    };
+  }
+
+  function saveProductsToLocal() { localStorage.setItem('pcplanet_admin_products', JSON.stringify(productDatabase)); }
+
+  // ========== USER SYSTEM ==========
+  let currentUser = JSON.parse(localStorage.getItem('pcplanet_current_user')) || null;
+  let users = JSON.parse(localStorage.getItem('pcplanet_users')) || [];
+
+  function saveUsers() { localStorage.setItem('pcplanet_users', JSON.stringify(users)); }
+  function saveCurrentUser() { localStorage.setItem('pcplanet_current_user', JSON.stringify(currentUser)); }
+
+  function updateUserUI() {
+    const userNameSpan = document.getElementById('userNameDisplay');
+    if (currentUser) userNameSpan.innerText = currentUser.name.split(' ')[0];
+    else userNameSpan.innerText = 'Account';
+  }
+
+  // ========== CART SYSTEM ==========
+  let cartItems = JSON.parse(localStorage.getItem('pcplanet_cart')) || [];
+  function saveCart() { localStorage.setItem('pcplanet_cart', JSON.stringify(cartItems)); updateCartCounter(); }
+  function updateCartCounter() { const total = cartItems.reduce((s, i) => s + i.quantity, 0); document.getElementById('cartCountDisplay').innerText = total; }
+  function addToCart(product) {
+    const existing = cartItems.find(i => i.id === product.id);
+    if (existing) existing.quantity++;
+    else cartItems.push({ ...product, quantity: 1 });
+    saveCart();
+    showToast(`✓ ${product.name} added to cart`);
+  }
+  function showToast(msg) {
+    const t = document.createElement('div'); t.innerText = msg; t.style.cssText = 'position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#1d1d1f; color:white; padding:12px 28px; border-radius:40px; z-index:1001; font-size:0.85rem;';
+    document.body.appendChild(t); setTimeout(() => { t.remove(); }, 2000);
+  }
+  function renderCartModal() {
+    const container = document.getElementById('cartItemsList'); const totalSpan = document.getElementById('cartTotal');
+    if (!container) return;
+    if (cartItems.length === 0) { container.innerHTML = '<p style="text-align:center; padding:20px;">Your cart is empty</p>'; totalSpan.innerHTML = ''; return; }
+    let html = '', total = 0;
+    cartItems.forEach((item, idx) => {
+      total += item.price * item.quantity;
+      html += `<div class="cart-item"><div><strong>${item.name}</strong><br><small>$${item.price}</small></div><div><button onclick="updateQty(${idx}, -1)" style="background:#e8e8ed; border:none; width:28px; border-radius:8px;">-</button> <span style="margin:0 12px;">${item.quantity}</span> <button onclick="updateQty(${idx}, 1)" style="background:#e8e8ed; border:none; width:28px; border-radius:8px;">+</button> <button onclick="removeItem(${idx})" style="background:none; border:none; color:#ff3b30; margin-left:12px;"><i class="fas fa-trash"></i></button></div></div>`;
+    });
+    container.innerHTML = html;
+    totalSpan.innerHTML = `Total: $${total.toLocaleString()}`;
+  }
+  window.updateQty = (idx, delta) => {
+    if (cartItems[idx].quantity + delta <= 0) cartItems.splice(idx, 1);
+    else cartItems[idx].quantity += delta;
+    saveCart(); renderCartModal();
+  };
+  window.removeItem = (idx) => { cartItems.splice(idx, 1); saveCart(); renderCartModal(); };
+
+  // ========== WHATSAPP CHECKOUT ==========
+  const WHATSAPP_NUMBER = "2349011268035";
+  function sendOrderToWhatsApp() {
+    if (!currentUser) { alert("Please login to checkout"); openAuthModal(); return; }
+    if (cartItems.length === 0) { alert("Your cart is empty"); return; }
+    let total = 0; let itemsList = "";
+    cartItems.forEach(item => { total += item.price * item.quantity; itemsList += `• ${item.name} x${item.quantity} = $${(item.price * item.quantity).toLocaleString()}\n`; });
+    const message = `🛍️ *NEW ORDER FROM PC PLANET*%0A%0A👤 *Customer:* ${currentUser.name}%0A📧 *Email:* ${currentUser.email}%0A%0A📦 *Order Items:*%0A${encodeURIComponent(itemsList)}%0A💰 *Total:* $${total.toLocaleString()}%0A%0A✅ *Status:* Pending approval%0A🕐 *Date:* ${new Date().toLocaleString()}`;
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+    window.open(url, '_blank');
+    // Save order to localStorage for admin
+    let orders = JSON.parse(localStorage.getItem('pcplanet_orders')) || [];
+    orders.unshift({ id: Date.now(), date: new Date().toLocaleString(), customer: currentUser.name, email: currentUser.email, items: cartItems, total: total, status: 'pending' });
+    localStorage.setItem('pcplanet_orders', JSON.stringify(orders));
+    cartItems = []; saveCart(); closeCartModal(); showToast("Order sent! Admin will contact you.");
+  }
+
+  // ========== RENDER PRODUCTS ==========
+  function renderProducts(category) {
+    const catData = productDatabase[category] || productDatabase['Store'];
+    document.getElementById('activeCategoryTitle').innerHTML = catData.title;
+    const grid = document.getElementById('productsGrid'); grid.innerHTML = '';
+    (catData.products || []).forEach(p => {
+      const card = document.createElement('div'); card.className = 'product-card'; card.dataset.id = p.id; card.dataset.name = p.name; card.dataset.price = p.price;
+      card.innerHTML = `<div class="product-img"><img src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/400x300'"></div><div class="product-info"><div class="product-cat">${p.category}</div><h4>${p.name}</h4><div class="price">$${p.price.toLocaleString()}</div><button class="btn-add add-to-cart">Add to Cart</button></div>`;
+      card.querySelector('.add-to-cart').onclick = (e) => { e.stopPropagation(); addToCart({ id: p.id, name: p.name, price: p.price, image: p.image }); };
+      grid.appendChild(card);
+    });
+  }
+
+  // ========== AUTH MODAL ==========
+  const authModal = document.getElementById('authModal');
+  function openAuthModal() { authModal.style.display = 'flex'; }
+  function closeAuthModal() { authModal.style.display = 'none'; }
+  let isLogin = true;
+  function toggleAuthMode() {
+    isLogin = !isLogin;
+    document.getElementById('authTitle').innerText = isLogin ? 'Login' : 'Sign Up';
+    document.getElementById('authName').style.display = isLogin ? 'none' : 'block';
+    document.getElementById('authSubmitBtn').innerText = isLogin ? 'Login' : 'Create Account';
+    document.getElementById('switchAuth').innerHTML = isLogin ? "Don't have an account? <span>Sign Up</span>" : "Already have an account? <span>Login</span>";
+  }
+  document.getElementById('switchAuth').onclick = toggleAuthMode;
+  document.getElementById('authSubmitBtn').onclick = () => {
+    const email = document.getElementById('authEmail').value.trim();
+    const pass = document.getElementById('authPassword').value.trim();
+    if (!email || !pass) { alert("Please fill all fields"); return; }
+    if (isLogin) {
+      const user = users.find(u => u.email === email && u.password === pass);
+      if (user) { currentUser = user; saveCurrentUser(); updateUserUI(); closeAuthModal(); showToast(`Welcome back, ${user.name}!`); }
+      else alert("Invalid credentials");
+    } else {
+      const name = document.getElementById('authName').value.trim();
+      if (!name) { alert("Please enter your name"); return; }
+      if (users.find(u => u.email === email)) { alert("Email already registered"); return; }
+      const newUser = { id: Date.now(), name, email, password: pass };
+      users.push(newUser); saveUsers();
+      currentUser = newUser; saveCurrentUser(); updateUserUI(); closeAuthModal(); showToast(`Welcome, ${name}!`);
+    }
+  };
+  document.getElementById('userIconBtn').onclick = () => { if (currentUser) { alert(`Logged in as ${currentUser.name}\nEmail: ${currentUser.email}`); } else openAuthModal(); };
+  function closeCartModal() { document.getElementById('cartModal').style.display = 'none'; }
+  document.getElementById('cartIconBtn').onclick = () => { renderCartModal(); document.getElementById('cartModal').style.display = 'flex'; };
+  document.getElementById('checkoutWhatsAppBtn').onclick = sendOrderToWhatsApp;
+  window.onclick = (e) => { if (e.target === authModal) closeAuthModal(); if (e.target === document.getElementById('cartModal')) closeCartModal(); };
+
+  // Navigation
+  document.querySelectorAll('.nav-links a, .category-card').forEach(el => {
+    el.addEventListener('click', () => {
+      let cat = el.getAttribute('data-category') || el.getAttribute('data-cat');
+      if (cat && productDatabase[cat]) renderProducts(cat);
+      else renderProducts('Store');
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+      if (el.tagName === 'A') el.classList.add('active');
+      document.querySelector('.products-grid')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+  document.getElementById('heroShopBtn').onclick = () => { renderProducts('Store'); document.querySelector('.products-grid').scrollIntoView({ behavior: 'smooth' }); };
+  document.getElementById('heroLearnBtn').onclick = () => alert("From ultra-portable laptops to smart home hubs — PC Planet brings you the best in tech.");
+  document.getElementById('newsSubmitBtn').onclick = () => { const e = document.getElementById('newsEmail').value; if (e && e.includes('@')) alert(`Thanks for subscribing!`); else alert("Valid email required"); };
+  updateUserUI(); renderProducts('Store'); updateCartCounter();
+  // Sync with admin: reload products every 2 seconds (if admin updates)
+  setInterval(() => {
+    const updated = localStorage.getItem('pcplanet_admin_products');
+    if (updated) { productDatabase = JSON.parse(updated); renderProducts(document.querySelector('.nav-links a.active')?.getAttribute('data-category') || 'Store'); }
+  }, 2000);
+</script>
+</body>
+</html>

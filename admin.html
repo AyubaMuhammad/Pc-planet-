@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC Planet - Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f5f7;
+      color: #1d1d1f;
+    }
+
+    .admin-container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 280px;
+      background: #1d1d1f;
+      color: #a1a1a6;
+      padding: 32px 24px;
+      position: fixed;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .sidebar h2 {
+      color: white;
+      font-size: 1.5rem;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sidebar nav ul {
+      list-style: none;
+    }
+
+    .sidebar nav ul li {
+      margin-bottom: 12px;
+    }
+
+    .sidebar nav ul li a {
+      color: #a1a1a6;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      transition: all 0.2s;
+    }
+
+    .sidebar nav ul li a:hover,
+    .sidebar nav ul li a.active {
+      background: #2d2d2f;
+      color: white;
+    }
+
+    .main-content {
+      flex: 1;
+      margin-left: 280px;
+      padding: 32px 40px;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e8e8ed;
+    }
+
+    .admin-header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .logout-btn {
+      background: #1d1d1f;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 980px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .logout-btn:hover {
+      background: #ff3b30;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 24px;
+      border-radius: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .stat-card h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      color: #6e6e73;
+      margin-bottom: 12px;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #0071e3;
+    }
+
+    .section {
+      background: white;
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 32px;
+    }
+
+    .section h2 {
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #d2d2d7;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #0071e3;
+    }
+
+    .btn-primary {
+      background: #0071e3;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 980px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #0077ed;
+      transform: scale(1.02);
+    }
+
+    .btn-danger {
+      background: #ff3b30;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 980px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .btn-danger:hover {
+      background: #e62e24;
+    }
+
+    .btn-edit {
+      background: #0071e3;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin-right: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-edit:hover {
+      background: #005bb5;
+      transform: scale(1.02);
+    }
+
+    .products-table {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid #e8e8ed;
+    }
+
+    th {
+      font-weight: 600;
+      color: #6e6e73;
+    }
+
+    .product-img-preview {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .order-card {
+      background: #f5f5f7;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e8e8ed;
+    }
+
+    .order-status {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .status-pending {
+      background: #ffe5cc;
+      color: #e86c1f;
+    }
+
+    .status-completed {
+      background: #d4edda;
+      color: #2c6e2f;
+    }
+
+    .status-shipped {
+      background: #cce5ff;
+      color: #0071e3;
+    }
+
+    .login-screen {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f5f5f7 0%, #ffffff 100%);
+    }
+
+    .login-card {
+      background: white;
+      padding: 48px;
+      border-radius: 32px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+      width: 400px;
+      text-align: center;
+    }
+
+    .login-card h1 {
+      margin-bottom: 32px;
+      color: #1d1d1f;
+    }
+
+    .login-card input {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 16px;
+      border: 1px solid #d2d2d7;
+      border-radius: 12px;
+      font-size: 1rem;
+    }
+
+    .login-card button {
+      width: 100%;
+      padding: 14px;
+      background: #0071e3;
+      color: white;
+      border: none;
+      border-radius: 980px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .error-msg {
+      color: #ff3b30;
+      margin-top: 12px;
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 80px;
+        padding: 20px 12px;
+      }
+      .sidebar h2 span,
+      .sidebar nav ul li a span {
+        display: none;
+      }
+      .main-content {
+        margin-left: 80px;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    // Admin credentials
+    const ADMIN_USERNAME = "admin";
+    const ADMIN_PASSWORD = "pcplanet2025";
+
+    // Check login status
+    let isLoggedIn = localStorage.getItem('admin_logged_in') === 'true';
+
+    // Product database
+    let productDatabase = {
+      'Store': {
+        title: 'All Electronics',
+        products: [
+          { id: 101, name: 'Razer Blade 16', category: 'Gaming Laptop', price: 2799, image: 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=400&h=300&fit=crop' },
+          { id: 102, name: 'DJI Air 3', category: 'Drone', price: 1099, image: 'https://images.unsplash.com/photo-1507582020474-9a35b7d455d9?w=400&h=300&fit=crop' },
+          { id: 103, name: 'Sony WH-1000XM6', category: 'Headphones', price: 399, image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop' },
+          { id: 104, name: 'Garmin Epix Pro', category: 'Smartwatch', price: 899, image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop' },
+          { id: 105, name: 'Intel NUC 13 Extreme', category: 'Mini PC', price: 1499, image: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=400&h=300&fit=crop' },
+          { id: 106, name: 'Google Nest Hub Max', category: 'Smart Display', price: 229, image: 'https://images.unsplash.com/photo-1558089687-f282ffcbc126?w=400&h=300&fit=crop' }
+        ]
+      },
+      'Computers': {
+        title: 'Computers & Laptops',
+        products: [
+          { id: 101, name: 'Razer Blade 16', category: 'Gaming Laptop', price: 2799, image: 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=400&h=300&fit=crop' },
+          { id: 105, name: 'Intel NUC 13 Extreme', category: 'Mini PC', price: 1499, image: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=400&h=300&fit=crop' }
+        ]
+      },
+      'Phones': {
+        title: '📱 Smartphones',
+        products: [
+          { id: 201, name: 'iPhone 15 Pro', category: 'Smartphone', price: 999, image: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400&h=300&fit=crop' },
+          { id: 202, name: 'Samsung Galaxy S24 Ultra', category: 'Smartphone', price: 1199, image: 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400&h=300&fit=crop' },
+          { id: 203, name: 'Google Pixel 8 Pro', category: 'Smartphone', price: 899, image: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&h=300&fit=crop' }
+        ]
+      },
+      'Gadgets': {
+        title: 'Gadgets & Wearables',
+        products: [
+          { id: 102, name: 'DJI Air 3', category: 'Drone', price: 1099, image: 'https://images.unsplash.com/photo-1507582020474-9a35b7d455d9?w=400&h=300&fit=crop' },
+          { id: 104, name: 'Garmin Epix Pro', category: 'Smartwatch', price: 899, image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop' }
+        ]
+      },
+      'Audio': {
+        title: 'Audio Gear',
+        products: [
+          { id: 103, name: 'Sony WH-1000XM6', category: 'Headphones', price: 399, image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop' }
+        ]
+      },
+      'Smart Home': {
+        title: 'Smart Home Devices',
+        products: [
+          { id: 106, name: 'Google Nest Hub Max', category: 'Smart Display', price: 229, image: 'https://images.unsplash.com/photo-1558089687-f282ffcbc126?w=400&h=300&fit=crop' }
+        ]
+      },
+      'Support': {
+        title: 'Accessories',
+        products: []
+      }
+    };
+
+    let orders = JSON.parse(localStorage.getItem('pcplanet_orders')) || [];
+
+    function saveData() {
+      localStorage.setItem('pcplanet_admin_products', JSON.stringify(productDatabase));
+      localStorage.setItem('pcplanet_orders', JSON.stringify(orders));
+    }
+
+    function loadData() {
+      const saved = localStorage.getItem('pcplanet_admin_products');
+      if (saved) productDatabase = JSON.parse(saved);
+      const savedOrders = localStorage.getItem('pcplanet_orders');
+      if (savedOrders) orders = JSON.parse(savedOrders);
+    }
+    loadData();
+
+    function renderLogin() {
+      return `
+        <div class="login-screen">
+          <div class="login-card">
+            <h1><i class="fas fa-user-shield"></i> Admin Login</h1>
+            <input type="text" id="adminUsername" placeholder="Username">
+            <input type="password" id="adminPassword" placeholder="Password">
+            <button id="loginBtn">Login</button>
+            <div id="errorMsg" class="error-msg">Invalid credentials</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDashboard() {
+      let totalProducts = 0;
+      for (let cat in productDatabase) {
+        totalProducts += productDatabase[cat].products.length;
+      }
+
+      return `
+        <div class="admin-container">
+          <div class="sidebar">
+            <h2><i class="fas fa-globe"></i> <span>PC Planet</span></h2>
+            <nav>
+              <ul>
+                <li><a href="#" onclick="showSection('dashboard')" class="active" id="navDashboard"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a></li>
+                <li><a href="#" onclick="showSection('products')" id="navProducts"><i class="fas fa-box"></i> <span>Products</span></a></li>
+                <li><a href="#" onclick="showSection('add-product')" id="navAddProduct"><i class="fas fa-plus-circle"></i> <span>Add Product</span></a></li>
+                <li><a href="#" onclick="showSection('orders')" id="navOrders"><i class="fas fa-shopping-cart"></i> <span>Orders</span></a></li>
+              </ul>
+            </nav>
+          </div>
+
+          <div class="main-content">
+            <div id="editModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+              <div style="background: white; border-radius: 24px; max-width: 500px; width: 90%; padding: 32px;">
+                <h2>✏️ Edit Product</h2>
+                <input type="hidden" id="editCategory">
+                <input type="hidden" id="editProductId">
+                <div class="form-group"><label>Product Name</label><input type="text" id="editName" style="width:100%; padding:12px; border:1px solid #d2d2d7; border-radius:12px;"></div>
+                <div class="form-group"><label>Sub-Category</label><input type="text" id="editSubCategory" style="width:100%; padding:12px; border:1px solid #d2d2d7; border-radius:12px;"></div>
+                <div class="form-group"><label>Price ($)</label><input type="number" id="editPrice" style="width:100%; padding:12px; border:1px solid #d2d2d7; border-radius:12px;"></div>
+                <div class="form-group"><label>Image URL</label><input type="text" id="editImage" style="width:100%; padding:12px; border:1px solid #d2d2d7; border-radius:12px;"></div>
+                <div style="display:flex; gap:12px; margin-top:20px;">
+                  <button onclick="saveProductEdit()" class="btn-primary" style="flex:1;">Save Changes</button>
+                  <button onclick="closeEditModal()" style="flex:1; background:#6e6e73; color:white; border:none; border-radius:980px; cursor:pointer;">Cancel</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-header">
+              <h1 id="pageTitle">Dashboard</h1>
+              <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+
+            <div id="dashboardSection">
+              <div class="stats-grid">
+                <div class="stat-card"><h3>Total Products</h3><div class="stat-number">${totalProducts}</div></div>
+                <div class="stat-card"><h3>Total Orders</h3><div class="stat-number">${orders.length}</div></div>
+                <div class="stat-card"><h3>Categories</h3><div class="stat-number">${Object.keys(productDatabase).length}</div></div>
+              </div>
+              <div class="section"><h2><i class="fas fa-chart-line"></i> Quick Overview</h2><p>Welcome to PC Planet Admin Dashboard. Manage products, track orders, and grow your store.</p></div>
+            </div>
+
+            <div id="productsSection" style="display: none;">
+              <div class="section">
+                <h2><i class="fas fa-box"></i> All Products</h2>
+                <div class="products-table">
+                  <table><thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Action</th></tr></thead><tbody id="productsTableBody"></tbody></table>
+                </div>
+              </div>
+            </div>
+
+            <div id="addProductSection" style="display: none;">
+              <div class="section">
+                <h2><i class="fas fa-plus-circle"></i> Add New Product</h2>
+                <form id="addProductForm">
+                  <div class="form-group"><label>Product Name</label><input type="text" id="productName" required></div>
+                  <div class="form-group">
+                    <label>Category</label>
+                    <select id="productCategory">
+                      <option value="Store">Store (All)</option>
+                      <option value="Computers">Computers</option>
+                      <option value="Phones">Phones</option>
+                      <option value="Gadgets">Gadgets</option>
+                      <option value="Audio">Audio</option>
+                      <option value="Smart Home">Smart Home</option>
+                      <option value="Support">Support</option>
+                    </select>
+                  </div>
+                  <div class="form-group"><label>Sub-Category</label><input type="text" id="productSubCategory" placeholder="e.g., Gaming Laptop, Smartphone"></div>
+                  <div class="form-group"><label>Price ($)</label><input type="number" id="productPrice" required></div>
+                  <div class="form-group"><label>Product Images (select multiple)</label><input type="file" id="productImages" multiple accept="image/*" style="padding:10px; border:1px dashed #d2d2d7; border-radius:12px;"></div>
+                  <div id="imagePreview" style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;"></div>
+                  <div class="form-group"><label>OR Image URL</label><input type="text" id="productImage" placeholder="https://images.unsplash.com/..."></div>
+                  <button type="submit" class="btn-primary">Add Product</button>
+                </form>
+              </div>
+            </div>
+
+            <div id="ordersSection" style="display: none;">
+              <div class="section">
+                <h2><i class="fas fa-shopping-cart"></i> Customer Orders</h2>
+                <div id="ordersList">${orders.length === 0 ? '<p>No orders yet</p>' : ''}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProductsTable() {
+      const tbody = document.getElementById('productsTableBody');
+      if (!tbody) return;
+      let html = '';
+      for (let cat in productDatabase) {
+        productDatabase[cat].products.forEach(product => {
+          html += `<tr><td><img src="${product.image}" class="product-img-preview" onerror="this.src='https://placehold.co/50x50'"></td><td>${product.name}</td><td>${cat}</td><td>$${product.price.toLocaleString()}</td><td><button class="btn-edit" onclick="openEditModal('${cat}', ${product.id})"><i class="fas fa-edit"></i> Edit</button><button class="btn-danger" onclick="deleteProduct('${cat}', ${product.id})">Delete</button></td></tr>`;
+        });
+      }
+      tbody.innerHTML = html || '<tr><td colspan="5">No products found</td></tr>';
+    }
+
+    function renderOrders() {
+      const ordersDiv = document.getElementById('ordersList');
+      if (!ordersDiv) return;
+      if (orders.length === 0) { ordersDiv.innerHTML = '<p>No orders yet</p>'; return; }
+      ordersDiv.innerHTML = orders.slice().reverse().map(order => `
+        <div class="order-card">
+          <div class="order-header"><strong>Order #${order.id}</strong><select onchange="updateOrderStatus(${order.id}, this.value)"><option value="pending" ${order.status === 'pending' ? 'selected' : ''}>Pending</option><option value="shipped" ${order.status === 'shipped' ? 'selected' : ''}>Shipped</option><option value="completed" ${order.status === 'completed' ? 'selected' : ''}>Completed</option></select></div>
+          <div style="font-size:0.8rem; color:#6e6e73;">${order.date}</div>
+          <div>${order.items.map(i => `${i.name} x${i.quantity}`).join(', ')}</div>
+          <div style="font-weight:600;">Total: $${order.total.toLocaleString()}</div>
+        </div>
+      `).join('');
+    }
+
+    window.showSection = function(section) {
+      document.getElementById('dashboardSection').style.display = section === 'dashboard' ? 'block' : 'none';
+      document.getElementById('productsSection').style.display = section === 'products' ? 'block' : 'none';
+      document.getElementById('addProductSection').style.display = section === 'add-product' ? 'block' : 'none';
+      document.getElementById('ordersSection').style.display = section === 'orders' ? 'block' : 'none';
+      const titles = { dashboard: 'Dashboard', products: 'Products', 'add-product': 'Add Product', orders: 'Orders' };
+      document.getElementById('pageTitle').innerText = titles[section] || 'Dashboard';
+      ['navDashboard', 'navProducts', 'navAddProduct', 'navOrders'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('active');
+      });
+      const navId = `nav${section.charAt(0).toUpperCase() + section.slice(1)}`;
+      const activeNav = document.getElementById(navId);
+      if (activeNav) activeNav.classList.add('active');
+      if (section === 'products') renderProductsTable();
+      if (section === 'orders') renderOrders();
+    };
+
+    window.deleteProduct = function(category, productId) {
+      if (confirm('Delete this product?')) {
+        productDatabase[category].products = productDatabase[category].products.filter(p => p.id !== productId);
+        saveData();
+        renderProductsTable();
+        const totalProducts = Object.values(productDatabase).reduce((sum, cat) => sum + cat.products.length, 0);
+        const statElement = document.querySelector('.stat-card:first-child .stat-number');
+        if (statElement) statElement.innerText = totalProducts;
+      }
+    };
+
+    window.updateOrderStatus = function(orderId, newStatus) {
+      const order = orders.find(o => o.id === orderId);
+      if (order) { order.status = newStatus; saveData(); renderOrders(); }
+    };
+
+    window.logout = function() {
+      localStorage.removeItem('admin_logged_in');
+      isLoggedIn = false;
+      renderApp();
+    };
+
+    window.openEditModal = function(category, productId) {
+      const product = productDatabase[category].products.find(p => p.id === productId);
+      if (!product) return;
+      document.getElementById('editCategory').value = category;
+      document.getElementById('editProductId').value = productId;
+      document.getElementById('editName').value = product.name;
+      document.getElementById('editSubCategory').value = product.category;
+      document.getElementById('editPrice').value = product.price;
+      document.getElementById('editImage').value = product.image;
+      document.getElementById('editModal').style.display = 'flex';
+    };
+
+    window.closeEditModal = function() {
+      document.getElementById('editModal').style.display = 'none';
+    };
+
+    window.saveProductEdit = function() {
+      const category = document.getElementById('editCategory').value;
+      const productId = parseInt(document.getElementById('editProductId').value);
+      const newName = document.getElementById('editName').value;
+      const newSubCategory = document.getElementById('editSubCategory').value;
+      const newPrice = parseFloat(document.getElementById('editPrice').value);
+      const newImage = document.getElementById('editImage').value;
+      if (!newName || isNaN(newPrice) || !newImage) { alert('Please fill all fields'); return; }
+      const product = productDatabase[category].products.find(p => p.id === productId);
+      if (product) {
+        product.name = newName; product.category = newSubCategory; product.price = newPrice; product.image = newImage;
+        saveData(); closeEditModal(); renderProductsTable();
+        const totalProducts = Object.values(productDatabase).reduce((sum, cat) => sum + cat.products.length, 0);
+        const statElement = document.querySelector('.stat-card:first-child .stat-number');
+        if (statElement) statElement.innerText = totalProducts;
+        alert('✅ Product updated!');
+      }
+    };
+
+    document.addEventListener('click', function(e) {
+      const modal = document.getElementById('editModal');
+      if (e.target === modal) closeEditModal();
+    });
+
+    function handleLogin() {
+      const username = document.getElementById('adminUsername').value;
+      const password = document.getElementById('adminPassword').value;
+      if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+        localStorage.setItem('admin_logged_in', 'true');
+        isLoggedIn = true;
+        renderApp();
+      } else {
+        document.getElementById('errorMsg').style.display = 'block';
+      }
+    }
+
+    // Image preview
+    function setupImagePreview() {
+      const imageInput = document.getElementById('productImages');
+      const imagePreview = document.getElementById('imagePreview');
+      if (!imageInput) return;
+      imageInput.addEventListener('change', function(e) {
+        imagePreview.innerHTML = '';
+        const files = Array.from(e.target.files);
+        files.forEach((file, index) => {
+          const reader = new FileReader();
+          reader.onload = function(event) {
+            const imgDiv = document.createElement('div');
+            imgDiv.style.cssText = 'position:relative; width:80px; height:80px; border-radius:12px; overflow:hidden; border:2px solid #0071e3';
+            const img = document.createElement('img');
+            img.src = event.target.result;
+            img.style.cssText = 'width:100%; height:100%; object-fit:cover';
+            imgDiv.appendChild(img);
+            if (index === 0) {
+              const label = document.createElement('span');
+              label.innerText = 'Main';
+              label.style.cssText = 'position:absolute; bottom:0; left:0; right:0; background:rgba(0,113,227,0.8); color:white; font-size:10px; text-align:center; padding:2px';
+              imgDiv.appendChild(label);
+            }
+            imagePreview.appendChild(imgDiv);
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+    }
+
+    function saveNewProduct(name, category, subCategory, price, mainImage, allImages) {
+      const newId = Date.now();
+      const newProduct = { id: newId, name: name, category: subCategory || category, price: price, image: mainImage, images: allImages };
+      if (!productDatabase[category]) productDatabase[category] = { title: category, products: [] };
+      productDatabase[category].products.push(newProduct);
+      if (category !== 'Store') productDatabase['Store'].products.push({...newProduct});
+      saveData();
+      alert('✅ Product added!');
+      document.getElementById('addProductForm').reset();
+      document.getElementById('imagePreview').innerHTML = '';
+      showSection('products');
+      const totalProducts = Object.values(productDatabase).reduce((sum, cat) => sum + cat.products.length, 0);
+      const statElement = document.querySelector('.stat-card:first-child .stat-number');
+      if (statElement) statElement.innerText = totalProducts;
+    }
+
+    function handleAddProduct(e) {
+      e.preventDefault();
+      const name = document.getElementById('productName').value;
+      const category = document.getElementById('productCategory').value;
+      const subCategory = document.getElementById('productSubCategory').value;
+      const price = parseFloat(document.getElementById('productPrice').value);
+      const imageUrl = document.getElementById('productImage').value;
+      const imageFiles = document.getElementById('productImages').files;
+      if (!name || !price) { alert('Please fill name and price'); return; }
+      if (imageFiles.length > 0) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          const mainImage = event.target.result;
+          const allImages = Array.from(imageFiles).map(f => URL.createObjectURL(f));
+          saveNewProduct(name, category, subCategory, price, mainImage, allImages);
+        };
+        reader.readAsDataURL(imageFiles[0]);
+      } else if (imageUrl) {
+        saveNewProduct(name, category, subCategory, price, imageUrl, [imageUrl]);
+      } else {
+        alert('Please select an image or provide URL');
+      }
+    }
+
+    function renderApp() {
+      const app = document.getElementById('app');
+      if (!isLoggedIn) {
+        app.innerHTML = renderLogin();
+        document.getElementById('loginBtn')?.addEventListener('click', handleLogin);
+        document.getElementById('adminPassword')?.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleLogin(); });
+      } else {
+        app.innerHTML = renderDashboard();
+        document.getElementById('addProductForm')?.addEventListener('submit', handleAddProduct);
+        setupImagePreview();
+        showSection('dashboard');
+      }
+    }
+
+    renderApp();
+  </script>
+</body>
+</html>
